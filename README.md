@@ -1,7 +1,16 @@
-# routing-lab
+# Laboratório de Roteamento IP — RIP × OSPF × RTT-LS
 
-Laboratório de roteamento IP com Podman e BIRD (Fundamentos de Sistemas Operacionais, Unisinos).
-Compara **RIP**, **OSPF** e um algoritmo próprio, o **RTT-LS**, sobre a mesma topologia. Só um mecanismo roda por vez.
+![Podman](https://img.shields.io/badge/Podman-5.8-892CA0?style=flat&logo=podman&logoColor=white)
+![BIRD](https://img.shields.io/badge/BIRD-2.0-2E7D32?style=flat)
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat&logo=python&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-scripts-4EAA25?style=flat&logo=gnubash&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-netem%20%7C%20tcpdump-FCC624?style=flat&logo=linux&logoColor=black)
+
+Laboratório de roteamento IP totalmente conteinerizado, construído com **Podman** e **BIRD**, para comparar **RIP**, **OSPF** e um algoritmo de estado de enlace próprio, o **RTT-LS**, sobre a mesma topologia. Inclui testes de falha de enlace, simulação de enlace lento e coleta automatizada de métricas e gráficos.
+
+Trabalho da disciplina de Fundamentos de Sistemas Operacionais (Ciência da Computação, Unisinos). Só um mecanismo de roteamento roda por vez.
+
+📹 [Vídeo de demonstração](https://youtu.be/wrGjtrA-Q3A) · 📊 [Slides da apresentação](https://docs.google.com/presentation/d/1yMj54ZhYnvhhp7-rRtp2JSr9kWSnilct/edit?usp=sharing)
 
 ## Topologia
 
@@ -81,16 +90,21 @@ python3 scripts/plot-metrics.py          # gráficos em metrics/graficos/ e metr
 | OSPF | 7,2 | 3.867 | 1,4 s | 30,04 ms |
 | RTT-LS | 22,4 | 13.091 | 0,8 s | 0,024 ms |
 
-Os dados brutos estão em `metrics/*.csv`. A convergência tem resolução de 0,2 s e foi medida derrubando as duas pontas do enlace.
+Os dados brutos estão em `metrics/*.csv` e o resumo completo em [`metrics/resumo.md`](metrics/resumo.md). A convergência tem resolução de 0,2 s e foi medida derrubando as duas pontas do enlace.
 
-## Vídeo
+<p align="center">
+  <img src="metrics/graficos/05_convergencia.png" width="49%" alt="Reconvergência após falha do enlace R2-R3">
+  <img src="metrics/graficos/03_taxa_controle.png" width="49%" alt="Taxa de transmissão do tráfego de controle">
+</p>
 
-https://youtu.be/wrGjtrA-Q3A
+**Leitura dos resultados:** o RTT-LS converge mais rápido e é o único que desvia do enlace lento (por usar o RTT medido como custo), ao preço de mais tráfego de controle (cerca de 2,4× os bits/s do RIP e 3,4× os do OSPF). O OSPF tem o menor volume de controle em bits/s em regime e converge em 1,4 s; o RIP é o mais lento para reconvergir.
 
-## Documento com o slide
-
-https://docs.google.com/presentation/d/1yMj54ZhYnvhhp7-rRtp2JSr9kWSnilct/edit?usp=sharing&ouid=113134843095075562562&rtpof=true&sd=true
+Todos os gráficos estão em [`metrics/graficos/`](metrics/graficos/).
 
 ## Estrutura
 
 `routers/` e `hosts/` (imagens), `configs/` (static, rip, ospf, rttls), `scripts/`, `metrics/` (CSVs, capturas e gráficos).
+
+## Autor
+
+**Fábio Silveira** · [GitHub](https://github.com/Oliveirafabiou) · [LinkedIn](https://www.linkedin.com/in/silveira-f%C3%A1bio/)
